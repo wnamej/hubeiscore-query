@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湖北省教育招生考试院 - 成绩查询</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 420px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .header {
+            background: #004080;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+        .body {
+            padding: 24px 28px;
+        }
+        .input-group {
+            margin-bottom: 16px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.2s;
+        }
+        .input-group input:focus {
+            border-color: #004080;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #004080;
+            color: white;
+            font-size: 17px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #003366;
+        }
+        .result-area {
+            margin-top: 20px;
+            text-align: center;
+            display: none; /* 初始隐藏 */
+        }
+        .result-area img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .footer {
+            text-align: center;
+            padding: 12px;
+            font-size: 11px;
+            color: #999;
+            background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">湖北省教育招生考试院 · 成绩查询系统</div>
+    <div class="body">
+        <div class="input-group">
+            <label for="examNumber">准考证号 / 考生号</label>
+            <input type="text" id="examNumber" placeholder="请输入14位考生号" maxlength="20">
+        </div>
+        <button class="btn" onclick="queryResult()">立即查询</button>
+
+        <!-- 成绩显示区域 -->
+        <div id="resultBox" class="result-area">
+            < img src="result.jpg" alt="成绩单">
+        </div>
+    </div>
+    <div class="footer">数据来源：湖北省教育考试院  |  仅供个人查询</div>
+</div>
+
+<script>
+function queryResult() {
+    // 不管输入什么，都显示成绩图
+    var input = document.getElementById('examNumber').value.trim();
+    if (input === '') {
+        alert('请输入考生号');
+        return;
+    }
+    // 这里你可以根据输入的号码显示不同的图（如果需要），但现在统一显示同一张
+    document.getElementById('resultBox').style.display = 'block';
+}
+</script>
+</body>
+</html>
